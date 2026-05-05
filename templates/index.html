@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>メルカリ出品文生成ツール</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+
+    <h1>メルカリ出品文生成ツール</h1>
+
+    <form method="post">
+
+        <label>商品名</label>
+        <input type="text" name="product_name" value="{{ product_name }}">
+
+        <label>商品の状態</label>
+        <input type="text" name="condition" value="{{ condition }}">
+
+        <label>特徴・付属品</label>
+        <textarea name="features">{{ features }}</textarea>
+
+        <label>雰囲気</label>
+        <select name="tone">
+            <option value="">選択してください</option>
+            <option value="丁寧">丁寧</option>
+            <option value="シンプル">シンプル</option>
+            <option value="高級感">高級感</option>
+        </select>
+
+        <button type="submit">生成する</button>
+
+    </form>
+
+    {% if title_result %}
+    <div class="result-box">
+        <h2>タイトル案</h2>
+        <button type="button" onclick="copyTitle()">タイトルをコピー</button>
+        <pre id="titleText">{{ title_result }}</pre>
+    </div>
+    {% endif %}
+
+    {% if description_result %}
+    <div class="result-box">
+        <h2>商品説明文</h2>
+        <button type="button" onclick="copyDescription()">説明文をコピー</button>
+        <pre id="descriptionText">{{ description_result }}</pre>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function copyTitle() {
+    const text = document.getElementById("titleText").innerText;
+    navigator.clipboard.writeText(text).then(function() {
+        alert("タイトルをコピーしました！");
+    });
+}
+
+function copyDescription() {
+    const text = document.getElementById("descriptionText").innerText;
+    navigator.clipboard.writeText(text).then(function() {
+        alert("説明文をコピーしました！");
+    });
+}
+</script>
+
+</body>
+</html>
